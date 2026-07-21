@@ -1,0 +1,806 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html xmlns:fo="http://www.w3.org/1999/XSL/Format">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--generated with nmap.xsl - version 0.9c by Benjamin Erb - http://www.benjamin-erb.de/nmap_xsl.php --><style type="text/css">
+/* stylesheet print */
+@media print
+{
+  #menu {
+    display:none;
+  }
+
+  body {
+    font-family: Verdana, Helvetica, sans-serif;
+  }
+  
+  h1 {
+    font-size: 13pt;
+    font-weight:bold;
+    margin:4pt 0pt 0pt 0pt;
+    padding:0;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight:bold;
+    margin:3pt 0pt 0pt 0pt;
+    padding:0;
+  }
+
+  h3, a:link, a:visited {
+    font-size: 9pt;
+    font-weight:bold;
+    margin:1pt 0pt 0pt 20pt;
+    padding:0;
+    text-decoration: none;
+    color: #000000;
+  }
+
+  p,ul {
+    font-size: 9pt;
+    margin:1pt 0pt 8pt 40pt;
+    padding:0;
+    text-align:left;
+  }
+
+  li {
+    font-size: 9pt;
+    margin:0;
+    padding:0;
+    text-align:left;
+  }
+
+  table {
+    margin:1pt 0pt 8pt 40pt;
+    border:0px;
+    width:90%
+  }
+
+  td {
+    border:0px;
+    border-top:1px solid black;
+    font-size: 9pt;
+  }
+
+  .head td {
+    border:0px;
+    font-weight:bold;
+    font-size: 9pt;
+  }
+  .noprint { display: none; }
+}
+
+/* stylesheet screen */
+@media screen
+{
+  body {
+    font-family: Verdana, Helvetica, sans-serif;
+    margin: 0px;
+    background-color: #FFFFFF;
+    color: #000000;
+    text-align: center;
+  }
+
+  #container {
+    text-align:left;
+    margin: 10px auto;
+    width: 90%;
+  }
+
+  h1 {
+    font-family: Verdana, Helvetica, sans-serif;
+    font-weight:bold;
+    font-size: 14pt;
+    color: #FFFFFF;
+    background-color:#2A0D45;
+    margin:10px 0px 0px 0px;
+    padding:5px 4px 5px 4px;
+    width: 100%;
+    border:1px solid black;
+    text-align: left;
+  }
+
+  h2 {
+    font-family: Verdana, Helvetica, sans-serif;
+    font-weight:bold;
+    font-size: 11pt;
+    color: #000000;
+    margin:30px 0px 0px 0px;
+    padding:4px;
+    width: 100%;
+    background-color:#F0F8FF;
+    text-align: left;
+  }
+
+  h2.green {
+    color: #000000;
+    background-color:#CCFFCC;
+    border-color:#006400;
+  }
+
+  h2.red {
+    color: #000000;
+    background-color:#FFCCCC;
+    border-color:#8B0000;
+  }
+   
+  h3 {
+    font-family: Verdana, Helvetica, sans-serif;
+    font-weight:bold;
+    font-size: 10pt;
+    color:#000000;
+    background-color: #FFFFFF;
+    width: 75%;
+    text-align: left;
+  }
+
+  p {
+    font-family: Verdana, Helvetica, sans-serif;
+    font-size: 8pt;
+    color:#000000;
+    background-color: #FFFFFF;
+    width: 75%;
+    text-align: left;
+  }
+
+  p i {
+    font-family: Verdana, Helvetica, sans-serif;
+    font-size: 8pt;
+    color:#000000;
+    background-color: #CCCCCC;
+  }
+
+  ul {
+    font-family: Verdana, Helvetica, sans-serif;
+    font-size: 8pt;
+    color:#000000;
+    background-color: #FFFFFF;
+    width: 75%;
+    text-align: left;
+  }
+
+  a {
+    font-family: Verdana, Helvetica, sans-serif;
+    text-decoration: none;
+    font-size: 8pt;
+    color:#000000;
+    font-weight:bold;
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  li a {
+    font-family: Verdana, Helvetica, sans-serif;
+    text-decoration: none;
+    font-size: 10pt;
+    color:#000000;
+    font-weight:bold;
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a.up {
+      color:#006400;
+  }
+
+  table {
+    width: 80%;
+    border:0px;
+    color: #000000;
+    background-color: #000000;
+    margin:10px;
+  }
+
+  tr {
+    vertical-align:top;
+    font-family: Verdana, Helvetica, sans-serif;
+    font-size: 8pt;
+    color:#000000;
+    background-color: #FFFFFF;
+  }
+
+  tr.head {
+    background-color: #E1E1E1;
+    color: #000000;
+    font-weight:bold;
+  }
+
+  tr.open {
+    background-color: #CCFFCC;
+    color: #000000;
+  }
+	
+  tr.script {
+    background-color: #EFFFF7;
+    color: #000000;
+  }
+
+  tr.filtered {
+    background-color: #F2F2F2;
+    color: #000000;
+  }
+
+  tr.closed {
+    background-color: #F2F2F2;
+    color: #000000;
+  }
+    
+  td {
+    padding:2px;
+  }
+        
+  #menu li {
+    display         : inline;
+    margin          : 0;
+    /*margin-right    : 10px;*/
+    padding         : 0;
+    list-style-type : none;
+  }    
+ 
+  #menubox {
+    position: fixed;
+    bottom: 0px;
+    right: 0px;
+    width: 120px;
+  }
+  
+  
+  
+  /* This section handle's IE's refusal to honor the fixed CSS attribute */
+  
+  * html div#menubox {
+    position: absolute;
+    top:expression(eval(
+      document.compatMode && document.compatMode=='CSS1Compat') ?
+      documentElement.scrollTop+(documentElement.clientHeight-this.clientHeight) 
+      : document.body.scrollTop +(document.body.clientHeight-this.clientHeight));
+  }
+  /* This fixes the jerky effect when scrolling in IE*/
+  * html,* html body {
+    background: #fff url(nosuchfile) fixed;
+  }
+
+  
+ 
+  .up {
+    color: #000000;
+    background-color:#CCFFCC;
+  }
+  
+  .down {
+    color:#626262;
+    background-color: #F2F2F2;
+  }
+
+  .print_only { display: none; }
+  .hidden { display: none; }
+  .unhidden { display: block; }
+  
+}
+</style>
+<title>Nmap Scan Report - Scanned at Mon Jul 20 15:57:12 2026</title>
+<script type="text/javascript">
+     
+      
+                
+      function toggle(divID) {
+        var item = document.getElementById(divID);
+        if (item) {
+          item.className=(item.className=='hidden')?'unhidden':'hidden';
+        }
+      }
+           
+      function togglePorts(tableID,portState) {
+        var table = document.getElementById(tableID);    
+        var tbody = table.getElementsByTagName("tbody")[0];
+        var rows = tbody.getElementsByTagName("tr");
+        for (var i=0; i < rows.length; i++) {
+          var value = rows[i].getElementsByTagName("td")[2].firstChild.nodeValue;
+          if (value == portState) {
+            rows[i].style.display = (rows[i].style.display == 'none')?'':'none';
+          }
+        }
+      }
+      
+      function toggleAll(portState) {
+        var allTables = document.getElementsByTagName("table");
+        for (var c=0; c < allTables.length; c++) {
+          if (allTables[c].id != "") {
+            togglePorts(allTables[c].id, portState)
+          }
+        }
+      }
+      
+      function init (){
+        toggleAll('closed');
+        toggleAll('filtered');     
+      }     
+            
+      window.onload = init; 
+      
+      
+    
+    </script>
+</head>
+<body>
+<a name="top"></a><div id="container">
+<h1>Nmap Scan Report - Scanned at Mon Jul 20 15:57:12 2026</h1>
+<ul id="menu">
+<li><a href="#scansummary">Scan Summary</a></li>
+<li> | <a href="#host_192_168_100_1" class="up">192.168.100.1</a>
+</li>
+<li> | <a href="#host_192_168_100_8" class="up">192.168.100.8</a>
+</li>
+<li> | <a href="#host_192_168_100_21" class="up">192.168.100.21</a>
+</li>
+<li> | <a href="#host_192_168_100_27" class="up">192.168.100.27</a>
+</li>
+<li> | <a href="#host_192_168_100_34" class="up">192.168.100.34</a>
+</li>
+<li> | <a href="#host_192_168_100_36" class="up">192.168.100.36</a>
+</li>
+<li> | <a href="#host_192_168_100_40" class="up">192.168.100.40</a>
+</li>
+<li> | <a href="#host_192_168_100_45" class="up">192.168.100.45</a>
+</li>
+<li> | <a href="#host_192_168_100_49" class="up">192.168.100.49</a>
+</li>
+<li> | <a href="#host_192_168_100_76" class="up">192.168.100.76</a>
+</li>
+<li> | <a href="#host_192_168_100_137" class="up">192.168.100.137</a>
+</li>
+<li> | <a href="#host_192_168_100_152" class="up">192.168.100.152</a>
+</li>
+<li> | <a href="#host_192_168_100_162" class="up">192.168.100.162</a>
+</li>
+<li> | <a href="#host_192_168_100_169" class="up">192.168.100.169</a>
+</li>
+<li> | <a href="#host_192_168_100_193" class="up">192.168.100.193</a>
+</li>
+</ul>
+<a name="scansummary"></a><hr class="print_only">
+<h2>Scan Summary</h2>
+<p>
+      Nmap 7.99 was initiated at Mon Jul 20 15:57:12 2026 with these arguments:<br><i>"C:\\Program Files (x86)\\Nmap\\nmap.exe" -sn -R --script=nbstat -T4 --min-parallelism 30 -oA host_discovery_results 192.168.100.0/24</i><br></p>
+<p>
+    Verbosity: 0; Debug level 0</p>
+<p>Nmap done at Mon Jul 20 15:57:23 2026; 256 IP addresses (15 hosts up) scanned in 10.68 seconds</p>
+<hr class="print_only">
+<a name="host_192_168_100_1"></a><h2 class="up">192.168.100.1<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.1" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.1
+            (ipv4)
+          </li>
+<li>B8:5D:C3:13:03:BB - Huawei Technologies 
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.1');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.1" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_8"></a><h2 class="up">192.168.100.8<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.8" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.8
+            (ipv4)
+          </li>
+<li>1E:9E:18:0E:8B:3E
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.8');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.8" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_21"></a><h2 class="up">192.168.100.21<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.21" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.21
+            (ipv4)
+          </li>
+<li>14:AC:60:ED:F0:C9 - Cloud Network Technology Singapore PTE. 
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.21');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.21" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_27"></a><h2 class="up">192.168.100.27<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.27" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.27
+            (ipv4)
+          </li>
+<li>AA:93:1F:F8:74:57
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.27');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.27" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_34"></a><h2 class="up">192.168.100.34<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.34" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.34
+            (ipv4)
+          </li>
+<li>14:AC:60:DE:B9:43 - Cloud Network Technology Singapore PTE. 
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.34');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.34" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_36"></a><h2 class="up">192.168.100.36<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.36" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.36
+            (ipv4)
+          </li>
+<li>C0:B5:D7:6D:45:BD - Chongqing Fugui Electronics 
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.36');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.36" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_40"></a><h2 class="up">192.168.100.40<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.40" class="unhidden">
+<h3>Address</h3>
+<ul><li>192.168.100.40
+            (ipv4)
+          </li></ul>
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.40');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.40" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>localhost-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_45"></a><h2 class="up">192.168.100.45<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.45" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.45
+            (ipv4)
+          </li>
+<li>14:AC:60:EE:15:21 - Cloud Network Technology Singapore PTE. 
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.45');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.45" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_49"></a><h2 class="up">192.168.100.49<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.49" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.49
+            (ipv4)
+          </li>
+<li>7A:A5:29:87:EE:E1
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.49');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.49" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_76"></a><h2 class="up">192.168.100.76<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.76" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.76
+            (ipv4)
+          </li>
+<li>A8:93:4A:F8:99:F5 - Chongqing Fugui Electronics 
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.76');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.76" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_137"></a><h2 class="up">192.168.100.137<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.137" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.137
+            (ipv4)
+          </li>
+<li>0E:80:4F:21:68:55
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.137');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.137" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_152"></a><h2 class="up">192.168.100.152<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.152" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.152
+            (ipv4)
+          </li>
+<li>DE:A9:20:15:CD:12
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.152');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.152" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_162"></a><h2 class="up">192.168.100.162<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.162" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.162
+            (ipv4)
+          </li>
+<li>2A:AD:89:72:FE:07
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.162');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.162" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_169"></a><h2 class="up">192.168.100.169<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.169" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.169
+            (ipv4)
+          </li>
+<li>B0:72:BF:CD:7C:FF - Murata Manufacturing 
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.169');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.169" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+<hr class="print_only">
+<a name="host_192_168_100_193"></a><h2 class="up">192.168.100.193<span class="print_only">(online)</span>
+</h2>
+<div id="hostblock_192.168.100.193" class="unhidden">
+<h3>Address</h3>
+<ul>
+<li>192.168.100.193
+            (ipv4)
+          </li>
+<li>5E:FD:BB:1C:79:82
+            (mac)
+          </li>
+</ul>
+
+
+
+
+<br><a href="javascript:toggle('metrics_192.168.100.193');">
+    Misc Metrics <span class="noprint"><small> (click to expand)</small></span></a><div id="metrics_192.168.100.193" class="hidden"><table cellspacing="1">
+<tr class="head">
+<td>Metric</td>
+<td>Value</td>
+</tr>
+<tr>
+<td>Ping Results</td>
+<td>arp-response</td>
+</tr>
+</table></div>
+</div>
+</div>
+<div id="menubox" class="noprint">
+<a href="#top"><small>Go to top</small></a><br><a href="javascript:toggleAll('closed');"><small>Toggle Closed Ports</small></a><br><a href="javascript:toggleAll('filtered');"><small>Toggle Filtered Ports</small></a>
+</div>
+</body>
+</html>
